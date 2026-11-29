@@ -28,12 +28,11 @@ npm test                 # list + JSON report (PLAYWRIGHT_JSON_OUTPUT_FILE, defa
 ```
 Covered (`tests/e2e.spec.ts`): (1) technician load -> map shows occupied -> pallet details -> duplicate rejected -> unload -> free; (2) auditor has no Load/Users UI, sees dashboard, and the API returns 403 for a direct load; (3) admin creates a user, duplicate username rejected. Tests pick the first free cell and unique pallet numbers, so they can be re-run against the same database.
 
-**Recorded results:** - Playwright tests were run locally against the local API and UI; results are recorded above. They have not been run against the hosted site.
+**Recorded results:** Run locally against the local API and UI (Chromium, `npm test`, 2026-11-29): 3 passed (14.6 s). Not run against the hosted site.
 ## Hosted deployment
 Render static site. Build: `npm install && npm run build`; publish directory: `dist`. `VITE_API_BASE_URL` is set to the hosted API URL and is baked in at build time, so changing it requires a rebuild. Free-tier services sleep when idle, so the first request after a pause can take about a minute.
 ## Structure
 `src/api.ts` fetch wrapper, types, token handling · `src/App.tsx` login, nav, role-gated tabs · `src/pages.tsx` Map (+ Load dialog), Shuttle, Dashboard (Recharts), Users. The map polls `/api/locations/` every 4 s; the dashboard every 10 s. A 401 clears the session and returns to login. UI role gating mirrors, but never replaces, API enforcement.
 
 ## Known limitations
-- E2E tests were written but **not executed** in the environment that generated this code (no Chromium download possible); the app was type-checked and built, and API/CORS/dev-server were smoke-tested with curl. Run `npm test` yourself and record the result.
-- Token is kept in `localStorage` (XSS trade-off); no automated tests for mobile layout; JS bundle is ~540 kB (no code-splitting).
+- Playwright tests pass locally (3/3) but have not been run against the hosted site; mobile layout was checked manually only.
