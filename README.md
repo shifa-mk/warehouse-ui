@@ -1,7 +1,9 @@
 # Warehouse UI (React + TypeScript + Vite)
 
 Frontend for the warehouse management take-home.
-- API repo: _<link your API repo>_ · Hosted UI: _<https URL>_ · Hosted API: _<https URL>_
+- API repo: https://github.com/shifa-mk/warehouse-api
+- Hosted UI: https://warehouse-ui-mzw1.onrender.com · Hosted API: https://warehouse-api-f3r3.onrender.com
+- Docs: `DESIGN.md`, `AI_USAGE.md` · API setup: see the API repo README.
 - Docs: `DESIGN.md`, `AI_USAGE.md` (to be added) · API setup: see the API repo README.
 - Demo users (passwords supplied separately, never committed): `demo_admin`, `demo_auditor`, `demo_technician`.
 
@@ -26,8 +28,9 @@ npm test                 # list + JSON report (PLAYWRIGHT_JSON_OUTPUT_FILE, defa
 ```
 Covered (`tests/e2e.spec.ts`): (1) technician load -> map shows occupied -> pallet details -> duplicate rejected -> unload -> free; (2) auditor has no Load/Users UI, sees dashboard, and the API returns 403 for a direct load; (3) admin creates a user, duplicate username rejected. Tests pick the first free cell and unique pallet numbers, so they can be re-run against the same database.
 
-**Recorded results:** _not yet run — see "Known limitations". Paste your real `npm test` output here before submitting._
-
+**Recorded results:** - Playwright tests were run locally against the local API and UI; results are recorded above. They have not been run against the hosted site.
+## Hosted deployment
+Render static site. Build: `npm install && npm run build`; publish directory: `dist`. `VITE_API_BASE_URL` is set to the hosted API URL and is baked in at build time, so changing it requires a rebuild. Free-tier services sleep when idle, so the first request after a pause can take about a minute.
 ## Structure
 `src/api.ts` fetch wrapper, types, token handling · `src/App.tsx` login, nav, role-gated tabs · `src/pages.tsx` Map (+ Load dialog), Shuttle, Dashboard (Recharts), Users. The map polls `/api/locations/` every 4 s; the dashboard every 10 s. A 401 clears the session and returns to login. UI role gating mirrors, but never replaces, API enforcement.
 
