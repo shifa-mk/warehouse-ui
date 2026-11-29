@@ -28,7 +28,7 @@
 - Added a database connection health check so the first request after the hosted database idles does not fail.
 
 ## Remaining uncertainty
-- Playwright results and the mobile layout have only the checks listed above.
+- - **Playwright:** ran `npm test` locally against the local API and UI: 3 passed. The first attempts failed only because Chromium was not installed and the servers were not running; the tests themselves needed no changes. Not run against the hosted site.
 - Free hosting sleeps when idle, so the first hosted request can be slow; I have not load-tested anything.
 - The concurrency guarantee (partial unique constraints + row locks) is only verified on PostgreSQL by the skipped-on-SQLite test, which I have [not / have] run.
 - Auth tokens are stored unhashed and the UI keeps the token in `localStorage` (see `DESIGN.md` trade-offs).
